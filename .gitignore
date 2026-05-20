@@ -10,3 +10,6 @@
 .vscode/
 *.log
 .DS_Store
+
+# Local secrets (copy from application-example.properties)
+**/application-local.properties
