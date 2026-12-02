@@ -13,3 +13,6 @@
 
 # Local secrets (copy from application-example.properties)
 **/application-local.properties
+
+frontend/node_modules/
+frontend/dist/

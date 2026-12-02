@@ -1,6 +1,6 @@
 # Student Result Management System
 
-Full-stack web application for **student academic records** with relational **MySQL** storage, a **Java (Spring Boot)** REST backend, and a **responsive HTML/CSS/JavaScript** front end.
+Full-stack web application for **student academic records** with relational **MySQL** storage, a **Java (Spring Boot)** REST backend, and a **responsive React/Vite** front end.
 
 ## Features
 
@@ -38,12 +38,37 @@ Then set `spring.datasource.username` and `spring.datasource.password` in `src/m
 
 ## Run
 
+### Development
+
+Run the Spring Boot API in one terminal:
+
 ```bash
-cd "d:\Student Result Management System"
 mvn spring-boot:run
 ```
 
-Open **http://localhost:8080/** in a browser.
+In a second terminal, run the React/Vite frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open **http://localhost:5173/**. Vite proxies `/api` requests to Spring Boot on port 8080.
+
+### Build and run the combined app
+
+Build the React frontend, then start Spring Boot. Maven copies the generated frontend into the application so the UI and API are served from one origin.
+
+```bash
+cd frontend
+npm install
+npm run build
+cd ..
+mvn spring-boot:run
+```
+
+Open **http://localhost:8080/**. The Dockerfile performs both builds for deployment.
 
 ## API overview
 
@@ -63,21 +88,18 @@ Validation errors return **400** with a `details` array; missing entities return
 ## Project layout
 
 ```
+├── Dockerfile
+├── render.yaml
 ├── pom.xml
 ├── database/schema.sql
-├── README.md
-└── src/main/java/com/srms/
-    ├── StudentResultManagementApplication.java
-    ├── dto/
-    ├── entity/
-    ├── repository/
-    ├── service/
-    └── web/
-└── src/main/resources/
-    ├── application.properties
-    └── static/          ← index.html, css/, js/
+├── frontend/
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/              ← React application and styles
+└── src/main/
+    ├── java/com/srms/    ← Spring Boot API
+    └── resources/        ← Spring configuration
 ```
-
 ## Notes
 
 - Deleting a **student** cascades to their academic records.
